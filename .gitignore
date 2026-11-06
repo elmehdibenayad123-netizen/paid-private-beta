@@ -1,0 +1,48 @@
+# Runtime data, databases and fixture credentials — never committed
+service/data/
+**/data/*.sqlite*
+*.sqlite
+*.sqlite-*
+*.db
+*credentials*.json
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Expo / build outputs
+app/.expo/
+app/dist/
+app/dist-*/
+app/web-build/
+app/ios/
+app/android/
+.kotlin/
+*.apk
+*.aab
+*.ipa
+*.tsbuildinfo
+.metro-health-check*
+
+# Logs and bulky generated output
+*.log
+npm-debug.*
+evidence/**/raw/
+evidence/**/*.har
+# Compiled bundles under evidence are described by their manifests, not committed
+evidence/**/exports/
+# Isolated build projects (copies of app/ inputs with their own node_modules)
+build/
+.DS_Store
