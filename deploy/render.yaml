@@ -1,0 +1,49 @@
+# Render Blueprint CANDIDATE for the Paid private beta — prepared, not applied.
+# One web service, one persistent disk, exactly one instance. Written against
+# https://render.com/docs/blueprint-spec as read on 6 November 2026 but not
+# validated by Render: applying it is a separate, approved step (deploy/README.md).
+#
+# Hostname: the provider-assigned <service-name>.onrender.com only. runwithpaid.com
+# and its DNS/e-mail records are not touched by this plan.
+services:
+  - type: web
+    name: paid-private-beta
+    runtime: node
+    plan: starter            # 512 MB; candidate only — spend not approved by this file
+    region: frankfurt        # candidate; choose with the founder (latency to Abu Dhabi vs. data residency)
+    numInstances: 1          # a single SQLite file on one disk means exactly one instance
+    autoDeploy: false        # deploy deliberately, after the launch gates in deploy/README.md
+    healthCheckPath: /health
+    # The service itself has no npm dependencies and no lockfile (node:sqlite is built in), so only the app is installed.
+    # Deterministically same-origin: EXPO_PUBLIC_API_URL is set to the empty string explicitly (the app treats '' as
+    # "same origin") and EXPO_NO_DOTENV=1 stops Expo from reloading a value from any .env file. The service additionally
+    # refuses to start in private-staging if the entry bundle carries a local-origin API URL (lib/runtime.mjs scan).
+    buildCommand: cd app && npm ci --no-audit --no-fund && EXPO_PUBLIC_API_URL='' EXPO_NO_DOTENV=1 npx expo export --platform web --output-dir dist
+    startCommand: node service/cli.mjs
+    disk:
+      name: paid-data
+      mountPath: /var/data
+      sizeGB: 1              # SQLite database with its WAL/SHM sidecars and the backups directory; the mail sink is not used in staging
+    envVars:
+      - key: PAID_MODE
+        value: private-staging
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 26.13.0       # the runtime tested on the workstation (node --version); also pinned in .node-version
+      - key: PAID_TRUST_PROXY
+        value: "1"
+      - key: PAID_PUBLIC_ORIGIN
+        sync: false          # set in the dashboard to the exact https://<service-name>.onrender.com origin
+      - key: PAID_DATA_DIR
+        value: /var/data/paid
+      - key: PAID_WEB_DIST
+        value: /opt/render/project/src/app/dist
+      - key: PAID_MAIL_TRANSPORT
+        value: resend
+      - key: PAID_RESEND_API_KEY
+        sync: false          # secret: entered in the dashboard only
+      - key: PAID_MAIL_FROM
+        sync: false
+      - key: PAID_INVITE_EMAILS
+        sync: false          # optional seed list; or use `node service/cli.mjs --invite` from the service shell

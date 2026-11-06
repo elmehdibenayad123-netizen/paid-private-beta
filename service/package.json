@@ -1,0 +1,19 @@
+{
+  "name": "paid-rebuild-service",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": "26.13.0" },
+  "scripts": {
+    "start": "node cli.mjs",
+    "seed:dev": "node cli.mjs --seed-dev",
+    "test": "node --test tests/*.test.mjs",
+    "payments:demo": "node payments-demo.mjs",
+    "payments:demo:seed": "node payments-demo.mjs --seed",
+    "payments:demo:reset": "node payments-demo.mjs --reset",
+    "ziina:proof": "node ziina-contract-proof.mjs",
+    "test:ziina": "node --test tests/ziina-contract.test.mjs",
+    "test:accounts": "node --test tests/accounts.test.mjs tests/staging.test.mjs tests/backup.test.mjs",
+    "check": "node --check server.mjs && node --check lib/marketplace.mjs && node --check lib/payments.mjs && node --check lib/test-provider.mjs && node --check cli.mjs && node --check payments-demo.mjs && node --check lib/ziina-contract.mjs && node --check lib/ziina-fake-transport.mjs && node --check ziina-contract-proof.mjs && node --check lib/auth.mjs && node --check lib/mail.mjs && node --check lib/runtime.mjs && node --check lib/backup.mjs && node --check lib/paths.mjs && node --check lib/schema.mjs && node --check lib/bootstrap.mjs"
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "expo": {
+    "name": "Paid.",
+    "slug": "paid-rebuild",
+    "version": "2.0.0",
+    "orientation": "portrait",
+    "scheme": "paid-rebuild",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/brand/paid-app-icon.png",
+    "ios": { "supportsTablet": true, "bundleIdentifier": "com.runwithpaid.rebuild.dev" },
+    "android": { "package": "com.runwithpaid.rebuild.dev", "predictiveBackGestureEnabled": true },
+    "web": { "output": "single", "bundler": "metro" },
+    "plugins": [
+      "expo-router",
+      ["expo-secure-store", { "faceIDPermission": false }],
+      "./plugins/with-android-project-name.js",
+      "./plugins/with-review-network-security.js"
+    ],
+    "experiments": { "typedRoutes": false }
+  }
+}
